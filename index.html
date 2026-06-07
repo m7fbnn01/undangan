@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan - Ahmad & Siti</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABEL & RESET --- */
+        :root {
+            --gold: #D4AF37;
+            --dark-gold: #AA8C2C;
+            --cream: #FFFDD0;
+            --dark: #2C3E50;
+            --light: #ECF0F1;
+            --font-body: 'Montserrat', sans-serif;
+            --font-header: 'Playfair Display', serif;
+            --font-arab: 'Amiri Quran', serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-body); background-color: #fdfdfd; color: var(--dark); overflow-x: hidden; }
+        
+        /* --- COMON UTILITIES --- */
+        .container { max-width: 600px; margin: 0 auto; padding: 0 20px; text-align: center; }
+        h1, h2, h3 { font-family: var(--font-header); }
+        .bg-section { background-color: white; padding: 60px 0; }
+        .btn {
+            display: inline-block;
+            background: var(--gold);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid var(--gold);
+        }
+        .btn:hover { background: transparent; color: var(--gold); }
+        .divider { width: 60px; height: 2px; background: var(--gold); margin: 15px auto; }
+
+        /* --- COVER / OVERLAY --- */
+        #cover {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=1000&auto=format&fit=crop') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: transform 0.8s ease-in-out;
+        }
+        
+        .cover-content { color: white; text-align: center; padding: 20px; }
+        .cover-title { font-size: 14px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px; opacity: 0.9; }
+        .cover-name { font-family: var(--font-header); font-size: 42px; line-height: 1.2; margin-bottom: 10px; }
+        .cover-and { font-size: 20px; margin: 10px 0; font-style: italic; font-family: var(--font-body); }
+        .cover-date { margin-top: 30px; font-weight: 600; letter-spacing: 1px; border-top: 1px solid white; padding-top: 20px; display: inline-block; }
+        
+        .btn-open {
+            margin-top: 40px;
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            padding: 12px 35px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+        .btn-open:hover { background: white; color: var(--dark); }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* --- MAIN CONTENT --- */
+        #main-content { display: none; opacity: 0; transition: opacity 1s; }
+
+        /* Section: Salam Pembuka */
+        .salam-section { background-color: var(--cream); padding: 60px 20px; text-align: center; }
+        .arabic-font { font-family: var(--font-arab); font-size: 28px; color: var(--dark-gold); margin-bottom: 15px; }
+
+        /* Section: Mempelai (Tanpa Foto) */
+        .couple-section { position: relative; }
+        .couple-grid { display: flex; flex-direction: column; gap: 30px; margin-top: 40px; }
+        .person-card { padding: 20px; border: 1px solid var(--gold); border-radius: 10px; }
+        .person-name { font-size: 26px; margin-bottom: 10px; font-family: var(--font-header); color: var(--dark-gold); }
+        .person-parent { font-size: 13px; color: #666; line-height: 1.5; }
+
+        /* Section: Ayat Quran */
+        .verse-section { background: var(--dark); color: white; }
+        .verse-section p { color: #ccc; }
+
+        /* Section: Jadwal */
+        .info-card {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .info-icon { color: var(--gold); font-size: 24px; margin-bottom: 10px; }
+        .info-title { font-weight: bold; font-size: 18px; margin-bottom: 5px; color: var(--dark-gold); }
+        .info-text { font-size: 14px; line-height: 1.6; }
+
+        /* Footer */
+        footer { background: var(--dark); color: white; padding: 40px 20px; text-align: center; font-size: 12px; }
+        
+        /* Floating Music Button */
+        .music-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--gold);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        /*kalau hp*/
+        @media (max-width: 480px) {
+            .cover-name { font-size: 32px; }
+            .info-card { padding: 20px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. AUDIO PLAYER (SUDAH AKTIF DENGAN LAGU ANDA) -->
+    <audio id="bgMusic" loop>
+        <source src="https://docs.google.com/uc?export=download&id=1ZIhtaiARKgtpCgt8bV_x7MBV1yI5HaYy" type="audio/mpeg">
+    </audio>
+
+    <!-- 2. HALAMAN SAMPUL (COVER) -->
+    <div id="cover">
+        <div class="cover-content">
+            <p class="cover-title">Undangan Pernikahan</p>
+            <h1 class="cover-name">Ahmad Faiz<br><span style="font-size:20px">&</span><br>Siti Aisyah</h1>
+            <p class="cover-and">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
+            <div class="cover-date">12 DESEMBER 2026 • BANDUNG</div>
+            <br>
+            <button class="btn-open" onclick="bukaUndangan()">
+                <i class="fa fa-envelope-open"></i> Buka Undangan
+            </button>
+        </div>
+    </div>
+
+    <!-- 3. KONTEN UTAMA -->
+    <div id="main-content">
+        
+        <!-- Bagian Salam -->
+        <section class="bg-section salam-section">
+            <div class="container">
+                <p class="arabic-font">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</p>
+                <p>Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
+                <div class="divider"></div>
+                <p>Maha Suci Allah yang telah menciptakan pasangan-pasangan untuk manusia.</p>
+                <p>Dengan penuh hormat, kami mengundang Anda untuk menghadiri pernikahan kami:</p>
+            </div>
+        </section>
+
+        <!-- Profil Mempelai (Tanpa Foto) -->
+        <section class="bg-section" style="background-color: #fff;">
+            <div class="container">
+                <h2>Mempelai</h2>
+                <div class="divider"></div>
+                <div class="couple-grid">
+                    <div class="person-card">
+                        <!-- Nama Pria -->
+                        <h3 class="person-name">Ahmad Faiz</h3>
+                        <p class="person-parent">Putra dari Bpk. H. Abduloh<br>& Hj. Siti Rahayu</p>
+                    </div>
+                    <div class="person-card">
+                        <!-- Nama Wanita -->
+                        <h3 class="person-name">Siti Aisyah</h3>
+                        <p class="person-parent">Putri dari Bpk. Ahmad<br>& Ibu Nurhalimah</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ayat Quran -->
+        <section class="bg-section verse-section">
+            <div class="container">
+                <p class="arabic-font" style="font-size: 32px;">وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ اَزْوَجًا لِّتَسْكُنُوٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَّوَدَّةً وَرَحْمَةً</p>
+                <p style="margin-top: 20px; font-style: italic; color: #ccc;">"Dan di antara tanda-tanda kebesaran-Nya, Dia menciptakan untukmu pasangan-pasangan dari jenismu sendiri agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</p>
+                <div class="divider"></div>
+                <p style="font-weight: bold; font-size: 14px;">(QS. Ar-Rum : 21)</p>
+            </div>
+        </section>
+
+        <!-- Jadwal Akad & Resepsi -->
+        <section class="bg-section">
+            <div class="container">
+                <h2>Jadwal Pelaksanaan</h2>
+                <div class="divider"></div>
+                
+                <div class="info-card">
+                    <i class="fa fa-calendar-check info-icon"></i>
+                    <div class="info-title">Akad Nikah</div>
+                    <div class="info-text">Sabtu, 12 Desember 2026<br>Pukul 09.00 WIB - Selesai</div>
+                </div>
+
+                <div class="info-card">
+                    <i class="fa fa-glass-cheers info-icon"></i>
+                    <div class="info-title">Resepsi</div>
+                    <div class="info-text">Sabtu, 12 Desember 2026<br>Pukul 11.00 WIB - 15.00 WIB</div>
+                </div>
+
+                <div class="info-card">
+                    <i class="fa fa-map-marker-alt info-icon"></i>
+                    <div class="info-title">Lokasi</div>
+                    <div class="info-text">
+                        Gedung Kordon <br>
+                        Jl. Setiabudi No. 123, Bandung<br>
+                        (Sebelah Mapolresta Bandung)
+                    </div>
+                </div>
+                
+                <br>
+                <!-- Ganti link maps asli Anda -->
+                <a href="https://goo.gl/maps" target="_blank" class="btn">
+                    <i class="fa fa-location-arrow"></i> Buka Maps
+                </a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <h3 style="color: var(--gold);">Terima Kasih</h3>
+            <p>Atas kehadiran dan doa restunya kami ucapkan jazakumullah khairul katsiran.</p>
+            <br>
+            <p>Hormat Kami,<br><strong>Ahmad Faiz & Siti Aisyah</strong></p>
+        </footer>
+
+    </div>
+
+    <!-- Tombol Musik Floating -->
+    <div class="music-toggle" onclick="toggleMusik()">
+        <i class="fa fa-music" id="iconMusik"></i>
+    </div>
+
+    <script>
+        // VARIABEL
+        const audio = document.getElementById('bgMusic');
+        const cover = document.getElementById('cover');
+        const mainContent = document.getElementById('main-content');
+        let isPlaying = false;
+
+        // FUNGSI SAAT TOMBOL "BUKA UNDANGAN" DITEKAN
+        function bukaUndangan() {
+            // 1. Jalankan Musik
+            audio.volume = 0.5;
+            audio.play().then(() => {
+                isPlaying = true;
+                document.getElementById('iconMusik').classList.remove('fa-music');
+                document.getElementById('iconMusik').classList.add('fa-pause');
+            }).catch(error => {
+                console.log("Autoplay diblokir browser");
+            });
+
+            // 2. Animasi Halaman Sampul (Geser ke atas)
+            cover.style.transform = 'translateY(-100%)';
+            
+            // 3. Tampilkan Konten Utama
+            setTimeout(() => {
+                cover.style.display = 'none';
+                mainContent.style.display = 'block';
+                void mainContent.offsetWidth;
+                mainContent.style.opacity = '1';
+            }, 500);
+        }
+
+        // FUNGSI TOGGLE MUSIK (ON/OFF)
+        function toggleMusik() {
+            if (isPlaying) {
+                audio.pause();
+                isPlaying = false;
+                document.getElementById('iconMusik').classList.remove('fa-pause');
+                document.getElementById('iconMusik').classList.add('fa-music');
+            } else {
+                audio.play();
+                isPlaying = true;
+                document.getElementById('iconMusik').classList.remove('fa-music');
+                document.getElementById('iconMusik').classList.add('fa-pause');
+            }
+        }
+    </script>
+</body>
+</html>
